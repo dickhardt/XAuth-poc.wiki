@@ -1,7 +1,7 @@
-#Here are my learnings from implementing XAuth -11
+# Here are my learnings from implementing XAuth -11
 [draft-hardt-xauth-protocol-11](https://tools.ietf.org/html/draft-hardt-xauth-protocol-11)
 
-##Confirmations:
+## Confirmations:
 - claims.[schema] works well to determine if claims schema is supported
 - authorization.type worked well to detect the authorization schema
 - separate DBs for client.id (registered clients) and client.handle (dynamic clients) keeps these similar, but different storage systems independent. Have to detect which type of client, but code was not onerous.
@@ -13,7 +13,7 @@
 - once a decoded JOSE token was available, it was simple to acquire the embedded JWK for a dynamic client
 - Grant and AZ ids in URI made it easy to return 404 early. Also made it easy to get client key.
 
-##Lessons
+## Lessons
 - Implementation stored registered and dynamic clients in two different databases. Code has to switch between the two. For simpler implementations store client.id and client.handle in same DB.
 - space separated scopes from OAuth 2.x is a coding thunk
 - OIDC claims having a null value is a thunk. Had to use hasOwnProperty instead of just testing value
